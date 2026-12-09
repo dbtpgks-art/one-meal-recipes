@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="재료부터 불 조절까지, 처음 만드는 사람도 따라 할 수 있는 자세한 한식 레시피">
+  <title>한 끼 레시피 — 오늘 뭐 해 먹지?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="한 끼 레시피 홈">
+      <span class="brand-mark" aria-hidden="true">한</span>
+      <span>한 끼<span class="brand-light"> 레시피</span></span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="#recipe">레시피</a>
+      <a href="#ingredient-finder">재료로 찾기</a>
+      <a href="#ingredients">장보기 목록</a>
+      <a href="#method">요리 순서</a>
+    </nav>
+    <a class="header-note" href="#recipe"><span class="status-dot"></span> 오늘도 맛있게</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR EVERYDAY COOKING GUIDE</p>
+        <h1>오늘 뭐 해 먹지<span class="question-mark">?</span><br><span class="title-muted">한 끼부터 시작해요.</span></h1>
+        <p class="hero-description">음식 이름을 검색해 보세요.<br>재료 준비부터 불 조절까지, 차근차근 알려드릴게요.</p>
+        <form id="search-form" class="search-form" role="search">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          </span>
+          <label class="sr-only" for="recipe-search">만들고 싶은 음식 검색</label>
+          <input id="recipe-search" type="search" placeholder="예: 비빔밥, 김치찌개..." autocomplete="off">
+          <button type="submit">레시피 찾기 <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="popular-searches"><span>인기 메뉴</span>
+          <button type="button" data-recipe="bibimbap">비빔밥</button>
+          <button type="button" data-recipe="kimchi">김치찌개</button>
+          <button type="button" data-recipe="bulgogi">불고기</button>
+          <button type="button" data-recipe="tteokbokki">떡볶이</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-sun"></div>
+        <div class="art-leaf leaf-one"></div>
+        <div class="art-leaf leaf-two"></div>
+        <div class="hero-plate">
+          <div class="hero-rice"></div>
+          <span class="topping topping-one"></span><span class="topping topping-two"></span>
+          <span class="topping topping-three"></span><span class="topping topping-four"></span>
+          <span class="topping topping-five"></span><span class="topping topping-six"></span>
+          <span class="hero-egg"><i></i></span>
+        </div>
+        <div class="art-caption"><span class="caption-star">✳</span><span>오늘의 추천,<br><b>비빔밥 한 그릇.</b></span></div>
+        <div class="art-label">오늘의 추천 <span>레시피 메뉴</span></div>
+      </div>
+    </section>
+
+    <section id="recipe" class="recipe-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">STEP-BY-STEP RECIPES</p><h2>오늘의 레시피</h2></div>
+        <p class="section-subtitle">정확한 양과 자세한 순서로<br>요리 초보도 쉽게 따라 할 수 있어요.</p>
+      </div>
+      <div id="search-message" class="search-message" role="status" aria-live="polite" hidden></div>
+      <div class="recipe-browser">
+        <div class="recipe-tabs" role="tablist" aria-label="음식 분류">
+          <button class="recipe-tab active" type="button" role="tab" data-category="all" aria-selected="true">전체 메뉴</button>
+          <button class="recipe-tab" type="button" role="tab" data-category="korean" aria-selected="false">한식</button>
+          <button class="recipe-tab" type="button" role="tab" data-category="noodles" aria-selected="false">면류</button>
+          <button class="recipe-tab" type="button" role="tab" data-category="rice" aria-selected="false">밥류</button>
+          <button class="recipe-tab" type="button" role="tab" data-category="meat" aria-selected="false">육류</button>
+          <button class="recipe-tab" type="button" role="tab" data-category="fish" aria-selected="false">어류</button>
+          <button class="recipe-tab" type="button" role="tab" data-category="western" aria-selected="false">양식</button>
+          <button class="recipe-tab" type="button" role="tab" data-category="chinese" aria-selected="false">중식</button>
+          <button class="recipe-tab" type="button" role="tab" data-category="japanese" aria-selected="false">일식</button>
+        </div>
+        <div class="menu-list-heading"><span id="menu-count">전체 메뉴</span><span>메뉴를 누르면 레시피가 열려요 <span aria-hidden="true">↓</span></span></div>
+        <div id="menu-grid" class="menu-grid" aria-label="레시피 목록"></div>
+        <article id="recipe-card" class="recipe-card">
+          <div class="recipe-visual" id="recipe-visual">
+            <span class="visual-tag"><span class="sparkle">✳</span> 레시피 일러스트</span>
+            <div id="dish-art" class="dish-art" aria-hidden="true"></div>
+            <div class="visual-footer"><span id="visual-category">든든한 한 그릇</span><span class="visual-divider"></span><span>처음 요리하는 분도 OK</span></div>
+          </div>
+          <div class="recipe-info">
+            <div class="recipe-kicker"><span id="recipe-category" class="category-pill">한 그릇 요리</span><span class="difficulty"><span class="difficulty-stars">✦</span> 초보 추천</span></div>
+            <h3 id="recipe-title">비빔밥</h3>
+            <p id="recipe-description" class="recipe-description"></p>
+            <div class="recipe-stats">
+              <div class="stat"><span class="stat-icon">◷</span><span><b id="recipe-time"></b><small>총 소요 시간</small></span></div>
+              <div class="stat"><span class="stat-icon">♧</span><span><b id="recipe-level"></b><small>난이도</small></span></div>
+              <div class="stat"><span class="stat-icon">♙</span><span><b id="recipe-servings-label"></b><small>기준 인분</small></span></div>
+            </div>
+            <div class="recipe-actions">
+              <a class="video-button" id="video-link" href="https://www.youtube.com/results?search_query=%EB%B9%84%EB%B9%94%EB%B0%A5+%EB%A7%8C%EB%93%A4%EA%B8%B0" target="_blank" rel="noopener noreferrer">
+                <span class="play-icon">▶</span><span>조리 영상 찾아보기</span><span class="external-icon">↗</span>
+              </a>
+              <span class="video-note">음식 이름과 일치하는 영상 검색 결과가 열려요.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ingredient-finder" class="ingredient-finder">
+      <div class="section-heading">
+        <div><p class="eyebrow">COOK WITH WHAT YOU HAVE</p><h2>있는 재료로 메뉴 찾기</h2></div>
+        <p class="section-subtitle">집에 있는 재료를 입력하면<br>만들기 좋은 메뉴를 골라드려요.</p>
+      </div>
+      <form id="pantry-form" class="pantry-form">
+        <label class="sr-only" for="pantry-input">가지고 있는 재료를 쉼표로 구분해 입력</label>
+        <span class="pantry-icon" aria-hidden="true">＋</span>
+        <input id="pantry-input" type="text" placeholder="예: 달걀, 두부, 양파" autocomplete="off">
+        <button type="submit">메뉴 추천받기 <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="pantry-quick-picks" aria-label="재료 빠르게 추가하기">
+        <span>빠른 추가</span>
+        <button type="button" data-ingredient="달걀">달걀</button>
+        <button type="button" data-ingredient="김치">김치</button>
+        <button type="button" data-ingredient="두부">두부</button>
+        <button type="button" data-ingredient="돼지고기">돼지고기</button>
+        <button type="button" data-ingredient="양파">양파</button>
+        <button type="button" data-ingredient="밥">밥</button>
+        <button type="button" data-ingredient="감자">감자</button>
+      </div>
+      <div id="pantry-tokens" class="pantry-tokens" aria-live="polite"></div>
+      <div id="pantry-results" class="pantry-results" aria-live="polite">
+        <p class="pantry-empty">재료를 입력하면 만들 수 있는 메뉴와 추가로 필요한 재료를 알려드릴게요.</p>
+      </div>
+    </section>
+
+    <section class="cook-layout">
+      <aside id="ingredients" class="ingredients-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">GET READY</p><h2>재료 준비</h2></div>
+          <span class="shopping-icon" aria-hidden="true">✓</span>
+        </div>
+        <p class="panel-description">필요한 재료를 확인하고 장보기 목록으로 활용해 보세요.</p>
+        <div class="serving-control">
+          <span>몇 인분을 만들까요?</span>
+          <div class="stepper" aria-label="인분 조절">
+            <button id="servings-minus" type="button" aria-label="인분 줄이기">−</button>
+            <output id="servings-count" aria-live="polite">2</output><span>인분</span>
+            <button id="servings-plus" type="button" aria-label="인분 늘리기">+</button>
+          </div>
+        </div>
+        <div id="ingredient-list" class="ingredient-list"></div>
+        <div class="shopping-progress"><div><span>장보기 체크</span><b id="shopping-count">0 / 0</b></div><div class="progress-track"><span id="progress-fill"></span></div></div>
+        <button id="clear-checks" class="clear-button" type="button">체크 모두 해제</button>
+      </aside>
+
+      <section id="method" class="method-panel">
+        <div class="method-heading">
+          <div><p class="eyebrow">COOKING GUIDE</p><h2>이렇게 만들어요</h2></div>
+          <span class="step-total" id="step-total"></span>
+        </div>
+        <p class="method-intro">각 단계를 순서대로 따라 해보세요. 불 세기와 익은 상태도 함께 적어두었어요.</p>
+        <ol id="steps-list" class="steps-list"></ol>
+        <div class="chef-tip"><span class="tip-icon">✳</span><div><b>셰프의 한 끗</b><p id="chef-tip"></p></div></div>
+        <p class="safety-note"><span aria-hidden="true">ⓘ</span> 불과 뜨거운 조리 도구를 사용할 때는 화상에 주의하세요. 고기는 속까지 충분히 익혀 드세요.</p>
+      </section>
+    </section>
+    <section class="bottom-note"><span>✳</span> 오늘의 한 끼가 내일의 자신감이 되도록 <span>✳</span></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">한</span><span>한 끼<span class="brand-light"> 레시피</span></span></a><span>처음부터 끝까지, 천천히 따라 하면 괜찮아요.</span><span>레시피는 2인분 기준 · 입맛에 따라 간을 조절하세요</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
